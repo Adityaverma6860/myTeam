@@ -1,3 +1,99 @@
+// "use client";
+
+// import { useEffect, useState } from "react";
+// import { useRouter } from "next/navigation";
+// import API from "../Services/api";
+
+// export default function UserList() {
+//   const [users, setUsers] = useState([]);
+//   const router = useRouter();
+
+
+//   // useEffect(() => {
+//   //   API.get("/users")
+//   //     .then((res) => setUsers(res.data))
+//   //     .catch(console.error);
+//   // }, []);
+  
+
+
+//   useEffect(() => {
+//     const token = localStorage.getItem("accessToken");
+//     setAccessToken(token);
+//   }, []);
+
+
+//   useEffect(() => {
+//     if (!accessToken) return;
+
+//     API.get("/users/loginUser", {
+//       headers: {
+//         Authorization: `Bearer ${accessToken}`,
+//       },
+//     })
+//       .then((res) => setUsers(res.data))
+//       .catch(console.error);
+//   }, [accessToken]);
+
+
+//   return (
+
+//     <div className="p-6">
+//       <h1 className="text-xl font-bold mb-4">User List</h1>
+
+//       <table className="w-full border">
+//         <thead className="bg-gray-100">
+//           <tr>
+//             <th className="">Name</th>
+//             <th className="p-3 text-left">Email</th>
+//             <th className="p-3 text-left">SecondEmail</th>
+
+//             <th className="p-3 text-left">Actions</th>
+//           </tr>
+//         </thead>
+
+//         <tbody>
+//           {users.map((user) => (
+//             <tr key={user.id} className="border-t">
+//               <td className="p-3 text-left">{user.name}</td>
+//               <td className="p-3 text-left">{user.email}</td>
+//               <td className="p-3 text-left">{user.secondemail}</td>
+
+//               <td className="p-3 flex gap-6">
+//                 <span
+//                   className="cursor-pointer hover:text-blue-600 font-medium"
+//                   onClick={() =>
+//                     router.push(`/userInformation/${user.id}`)
+//                   }
+//                 >
+//                   View
+//                 </span>
+
+//                 <span
+//                   className="cursor-pointer hover:text-green-600 font-medium"
+//                   onClick={() =>
+//                     router.push(`/userInformation/${user.id}/edit`)
+//                   }
+//                 >
+//                   Edit
+//                 </span>
+
+//                 <span
+//                   className="cursor-pointer hover:text-red-600 font-medium"
+//                   onClick={() => handleDelete(user.id)}
+//                 >
+//                   Delete
+//                 </span>
+//               </td>
+//             </tr>
+//           ))}
+//         </tbody>
+//       </table>
+//     </div>
+//   );
+// }
+
+
 
 "use client";
 

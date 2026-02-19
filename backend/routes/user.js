@@ -16,7 +16,7 @@ const {
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 
-router.get('/',  getAllUsers);
+router.get('/allUser', getAllUsers);
 router.get('/loginUser', Jwtauthenticate,  getLoggedInUser);
 router.get('/:id', getUserById);
 router.put('/:id', updateUser);

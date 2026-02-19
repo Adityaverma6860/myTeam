@@ -5,6 +5,106 @@ const {
   generateRefreshToken
 } = require("../middleware/jwt"); 
 
+
+
+//  REGISTER USER
+
+// const registerUser = async (req, res) => {
+//   const { name, email, password, dob, gender, occupation, address, secondemail } = req.body;
+
+//   try {
+//     const hashedPassword = await bcrypt.hash(password, 10);
+
+//     const user = await User.create({
+//       name,
+//       email,
+//       password: hashedPassword,
+//       dob,
+//       gender,
+//       occupation,
+//       address,
+//       secondemail
+//     });
+
+//     res.status(201).json({
+//       message: 'User registered successfully',
+//       user
+//     });
+
+//   } catch (err) {
+//     res.status(400).json({ error: err.message });
+//   }
+// };
+
+
+
+// const registerUser = async (req, res) => {
+//   try {
+//     const {
+//       name,
+//       email,
+//       password,
+//       dob,
+//       gender,
+//       occupation,
+//       address,
+//       secondemail,
+//     } = req.body;
+
+//     //  Required field check
+//     if (!name || !email || !password) {
+//       return res.status(400).json({ error: "Name, Email and Password are required" });
+//     }
+
+//     //  Email already exists check
+//     const existingUser = await User.findOne({ where: { email } });
+//     if (existingUser) {
+//       return res.status(400).json({ error: "Email already registered" });
+//     }
+
+//     //  Second email unique check (only if provided)
+//     if (secondemail) {
+//       const secondEmailExists = await User.findOne({
+//         where: { secondemail },
+//       });
+
+//       if (secondEmailExists) {
+//         return res.status(400).json({ error: "Second email already in use" });
+//       }
+//     }
+
+//     //  Hash password
+//     const hashedPassword = await bcrypt.hash(password, 10);
+
+//     //  Create user
+//     const user = await User.create({
+//       name,
+//       email,
+//       password: hashedPassword,
+//       dob,
+//       gender,
+//       occupation,
+//       address,
+//       secondemail: secondemail || null, 
+//     });
+
+//     //  Never send password back
+//     const userResponse = user.toJSON();
+//     delete userResponse.password;
+
+//     res.status(201).json({
+//       message: "User registered successfully",
+//       user: userResponse,
+//     });
+
+//   } catch (err) {
+//     console.error(err);
+//     res.status(400).json({
+//       error: err.errors?.[0]?.message || err.message,
+//     });
+//   }
+// };
+
 const registerUser = async (req, res) => {
   try {
     const {
@@ -79,6 +179,35 @@ const registerUser = async (req, res) => {
     });
   }
 };
+
+
+//  LOGIN USER (NO JWT)
+
+// const loginUser = async (req, res) => {
+//   const { email, password } = req.body;
+
+//   try {
+//     const user = await User.findOne({ where: { email } });
+//     if (!user) {
+//       return res.status(401).json({ message: 'Invalid email or password' });
+//     }
+
+//     const isMatch = await bcrypt.compare(password, user.password);
+//     if (!isMatch) {
+//       return res.status(401).json({ message: 'Invalid email or password' });
+//     }
+
+//     res.json({
+//       message: 'Login successful',
+//       user
+//     });
+
+//   } catch (err) {
+//     res.status(500).json({ error: err.message });
+//   }
+// };
+
+
 
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
